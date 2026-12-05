@@ -93,11 +93,16 @@ def main():
     pool = {r[0]: r for r in read("Combined")[1:] if r and r[0]}
     print(f"existing: {len(pool)}")
 
-    exclude = set()
-    for r in read("Exclude"):
-        v = vid(r[0]) if r and r[0] else None
-        if v:
-            exclude.add(v)
+    exclude, words = set(), []
+    for i, r in enumerate(read("Exclude")):
+        if not i:
+            continue  # header: video_id, word
+        if r and r[0]:
+            v = vid(r[0])
+            if v:
+                exclude.add(v)
+        if len(r) > 1 and r[1].strip():
+            words.append(r[1].strip().lower())
 
     for r in read("Video"):
         v = vid(r[0]) if r and r[0] else None
@@ -124,6 +129,11 @@ def main():
 
     for v in exclude:
         pool.pop(v, None)
+    if words:
+        before = len(pool)
+        pool = {v: r for v, r in pool.items()
+                if not any(w in (r[2] or "").lower() for w in words)}
+        print(f"word-filtered: {before - len(pool)}")
 
     write("Combined", [HEAD] + [pool[v] for v in sorted(pool)])
     print(f"written: {len(pool)} videos, excluded: {len(exclude)}")

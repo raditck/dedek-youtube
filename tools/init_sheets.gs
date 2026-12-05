@@ -18,7 +18,7 @@ var SHEET_ID = '1OTAoHRg0ijCUS9YdZG2Vl8a4WsaadiwAnLHko3LWEJ8';
 var DEDEK_SHEETS = {
   Video: ['url'],
   Channel: ['url'],
-  Exclude: ['video_id'],
+  Exclude: ['video_id', 'word'],
   Combined: [
     'video_id', 'video_url', 'title', 'channel_id',
     'channel_name', 'source', 'published_at', 'updated_at'
