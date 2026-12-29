@@ -112,10 +112,14 @@ def main():
         pool[v] = [v, f"https://www.youtube.com/watch?v={v}", title, "",
                    author, "manual", "", NOW]
 
-    for r in read("Channel"):
+    seen = set()
+    for i, r in enumerate(read("Channel")):
+        if not i:
+            continue  # header: url
         url = r[0].strip() if r and r[0] else ""
-        if not url:
+        if not url or url in seen:
             continue
+        seen.add(url)
         entries = []
         for u in uploads(url):
             entries += ytdlp(u)
