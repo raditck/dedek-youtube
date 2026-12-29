@@ -62,10 +62,10 @@ def oembed(v):
 
 
 def uploads(url):
-    url = url.strip()
+    url = url.strip().rstrip("/")
     if url.endswith(("/videos", "/streams", "/shorts")):
-        return url
-    return url.rstrip("/") + "/videos"
+        return [url]
+    return [url + "/videos", url + "/shorts"]
 
 
 def ytdlp(url):
@@ -116,7 +116,9 @@ def main():
         url = r[0].strip() if r and r[0] else ""
         if not url:
             continue
-        entries = ytdlp(uploads(url))
+        entries = []
+        for u in uploads(url):
+            entries += ytdlp(u)
         print(f"channel {url}: {len(entries)}")
         for e in entries:
             v = e.get("id")
